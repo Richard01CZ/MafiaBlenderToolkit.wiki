@@ -14,10 +14,10 @@ Two units across and one unit deep along **local +Y**, carried by the frame's ow
 transform — so the object's **scale is how big the projection is**, and nothing about the
 shape is stored in the file.
 
-| | |
+| Shape | The volume |
 |---|---|
-| **Straight On** | a box, the same width all the way through |
-| off | the pyramid inscribed in that box, spreading from the frame's own point |
+| **Orthographic** | a box, the same width all the way through, so the projection is one size however far it reaches |
+| **Perspective** | the pyramid inscribed in that box, spreading from the frame's own point, so the projection grows with distance |
 
 ## Depth Falloff
 
