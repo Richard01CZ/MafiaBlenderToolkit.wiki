@@ -13,7 +13,7 @@ looks a frame up by name.
 | Frame type | Supported | What it is |
 |---|---|---|
 | Visual | ✅ | Something you can see — see the visual types below |
-| Light | ✅ | The game's own light: two-value falloff, a pair of cone angles |
+| Light | ✅ | The game's own light: two-value falloff, a pair of cone angles — see **[[Lights]]** |
 | Camera | ✅ | A camera position |
 | Sound | ❌ | Skipped on import — the engine stores nothing but a type byte and a parent |
 | Sector | ✅ | A room the engine tests points against |
@@ -44,13 +44,13 @@ A Visual frame carries one of nine sub-types:
 | **Billboard** | A quad that turns to face the camera |
 | **Lens Flare** | A stack of sprites drawn along a line |
 | **Mirror** | A surface that reflects |
-| **Projector** | A volume that paints a material onto what is inside it |
+| **Projector** | A volume that paints a texture onto what is inside it — see **[[Projectors]]** |
 
 ## What the viewport draws
 
 The add-on draws what the file describes but Blender shows nothing for — dummy boxes,
-mirror bounds and view boxes, projector volumes, what a light reaches, each joint's
-influence box, and the frame an armature stands on. Every box carries a dot at its
+mirror bounds and view boxes, projector volumes **and the texture they paint**, what a
+light reaches, each joint's influence box, and the frame an armature stands on. Every box carries a dot at its
 middle, and a box that does not sit on what it belongs to is joined to it by a dashed
 line, following Blender's own **Relationship Lines** overlay.
 

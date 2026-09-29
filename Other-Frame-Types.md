@@ -36,19 +36,18 @@ and all.
 
 ## Projectors
 
-A volume that paints a material onto whatever is inside it — a headlight, a lamp on a
-wall. It projects along **local +Y**, and needs a material: the format keeps a material
-number, and zero is not one.
+A volume that paints a texture onto whatever falls inside it — a headlight, a lamp pool,
+a tyre track. Its own page: **[[Projectors]]**.
 
 ## Lights
 
-The game's own light, with a two-value falloff band and a pair of cone angles that
-Blender's lights cannot hold — so it is an empty with its own panel, not a Blender light.
-It shines along **local +Y** and is drawn with its cone, its range and an aim ball you
-can drag.
+The game's own light, with a falloff band and cone angles a Blender light cannot hold, so
+it is an empty with a panel of its own. Its own page: **[[Lights]]**.
 
-In game a light only works in the sectors that list it, and that list lives in the
-mission's scene data, not in the model.
+## Cameras
+
+A camera position, and nothing else: a frame the game can put the view at. In Blender it
+is a camera object, and only where it stands is written.
 
 ## Emitors
 

@@ -5,7 +5,7 @@ movement tracks and shadows.
 
 | | |
 |---|---|
-| **Add-on version** | 1.0.1 |
+| **Add-on version** | 1.0.2 |
 | **Blender** | 5.2 or newer |
 | **Formats** | `.4ds` models (version 29), `.5ds` animations, `.tck` movement tracks, `.6ds` shadows |
 | **Menu** | `File ▸ Import` / `File ▸ Export`, one entry per format |
@@ -33,7 +33,9 @@ movement tracks and shadows.
 ### Frame types in detail
 - **[[Sectors and Portals]]**
 - **[[Dummies and Targets]]**
-- **[[Other Frame Types]]** — occluders, billboards, mirrors, lens flares, projectors, lights
+- **[[Lights]]** — the kinds, the falloff band, the cones, the mode switches
+- **[[Projectors]]** — the volume, the falloff, the blends, what the material gives it
+- **[[Other Frame Types]]** — occluders, billboards, mirrors, lens flares, cameras, emitors
 
 ### Characters and animation
 - **[[Armatures and Skinning]]** — the skeleton, influence boxes, weights

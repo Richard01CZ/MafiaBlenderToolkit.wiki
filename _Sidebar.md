@@ -13,6 +13,8 @@
 **Frame Types**
 - [[Sectors and Portals]]
 - [[Dummies and Targets]]
+- [[Lights]]
+- [[Projectors]]
 - [[Other Frame Types]]
 
 **Characters & Animation**
