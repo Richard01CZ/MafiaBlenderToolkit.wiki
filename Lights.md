@@ -58,9 +58,60 @@ band as rings, and an **aim ball** you can drag to point the light. **Aim At Tar
 points it at another object. Which of those is drawn depends on the kind — an atmosphere
 light has no cone or range to show.
 
-## In game it only works where a sector says so
+## Switching it on in game
 
 A light lights the **sectors that list it**, and that list lives in the mission's
-`scene2.bin`, **not in the model**. So a light exported in a model will do nothing on its
-own: whatever places it also has to name it. That is also why the model's own light
-settings can look right and still produce nothing in game.
+`scene2.bin`, **not in the model**. So a light exported in a model does nothing on its
+own, however right its settings look: the mission that places the model has to name it as
+well. The add-on says the same in the light panel, under **Switching It On in
+scene2.bin**.
+
+Two halves have to agree.
+
+### In the model's `.4ds`
+
+| What | Which kinds |
+|---|---|
+| **Enable** on, in the object's Culling flags | all kinds |
+| **Animated Objects** 0, or the model's `.5ds` beside it | all kinds |
+| **Power** not 0 | the lighting kinds, and Layered Fog |
+| **Lights Objects** on | the lighting kinds, to light ordinary meshes |
+| **Lights Lit Objects** on | the lighting kinds, to light Lit Object meshes |
+| **Affects Shadows** on | Layered Fog |
+
+> [!WARNING]
+> **Enable** off does more than hide the light: it takes the object out of collision,
+> lighting and sound, and hides its children with it. And a model whose **Animated
+> Objects** count is above zero makes the game open a `.5ds` of the model's own name — if
+> there is none, the whole model load counts as failed, the mission never records the
+> model's frame names, and every `scene2.bin` entry naming them does nothing. That takes
+> the light with it.
+
+### In the mission's `scene2.bin`
+
+| What | Which kinds |
+|---|---|
+| Placed **after** the model's own object | all kinds |
+| A frame named `<model object>.<light name>` — **no frame type** | all kinds |
+
+and the light datablock on that frame holds:
+
+| What | Which kinds |
+|---|---|
+| **Sector** — the sectors it lights | all kinds |
+| **Color** or **Power** | the lighting kinds, and Layered Fog |
+| **Range** or **Cone** | Spot |
+| **Range** | Layered Fog |
+| **Mode**, if the model file is used more than once | the lighting kinds, and Layered Fog |
+
+*The lighting kinds are Point, Spot, Directional and Ambient.*
+
+> [!NOTE]
+> The name is the model's object name, a dot, then the light frame's name — so a light
+> called `lamp` inside a model placed as `streetlamp01` is named `streetlamp01.lamp`. In
+> the mission's own `scene.4ds`, the frame is named **without** the prefix.
+
+> [!TIP]
+> Give the light a name you can find again before exporting. The `scene2.bin` entry has
+> to match it exactly, and renaming the frame afterwards breaks the link silently — the
+> model still loads, the light simply never comes on.

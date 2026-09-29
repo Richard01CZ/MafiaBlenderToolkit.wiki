@@ -33,6 +33,18 @@ is listed in **[[Checks and Messages]]** with what to do about it.
 A rotation of more than half a circle between two keys plays the short way in game. Tick
 **Fix Long Rotation Turns** when exporting.
 
+## My light does nothing in game
+
+A light lights the sectors that **list it**, and that list lives in the mission's
+`scene2.bin`, not in the model — so a light exported in a model never comes on by itself.
+**[[Lights#switching-it-on-in-game|Switching it on in game]]** has both halves of what has
+to agree, and the light panel says the same under **Switching It On in scene2.bin**.
+
+The two that catch people: **Enable** off in the object's Culling flags, which also takes
+the object out of collision and sound; and an **Animated Objects** count above zero with
+no `.5ds` beside the model, which fails the whole model load and takes every `scene2.bin`
+entry for it down too.
+
 ## Nothing here matches
 
 Import a model the game ships that does the thing you are trying to do, and look at how

@@ -42,7 +42,8 @@ a tyre track. Its own page: **[[Projectors]]**.
 ## Lights
 
 The game's own light, with a falloff band and cone angles a Blender light cannot hold, so
-it is an empty with a panel of its own. Its own page: **[[Lights]]**.
+it is an empty with a panel of its own. A light in a model does nothing until the
+mission's `scene2.bin` names it. Its own page: **[[Lights]]**.
 
 ## Cameras
 
