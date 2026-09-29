@@ -7,18 +7,29 @@ that the animation names, it moves. It all lives in the **5DS Animation** sideba
 
 1. **New Animation** starts an action on the selected objects.
 2. Put the scene on the game's rate with the tab's **25 fps** button — one frame every
-   40 ms. Key at any rate you like and the export resamples, but keying at the game's
-   rate means what you see is what plays.
+   40 ms. **This is not optional**: see below.
 3. Pose and key as you would anything in Blender. **Fit Scene Range** pulls the scene's
    start and end onto what is actually keyed.
 4. **File ▸ Export ▸ 5DS Mafia Animation** — or tick **Write Its Animation** when
-   exporting the model, and it is written beside it under the same name.
+   exporting the model, and it is written beside it under the same name. Leave
+   **Write Its Track** on and the `.tck` holding the travel goes beside it too.
+
+> [!IMPORTANT]
+> **Twenty-five frames a second, and nothing else.** An animation numbers its keys in
+> frames and carries no rate of its own: the game spaces them 40 ms apart and there is
+> nowhere in the file to say otherwise. Measured rather than assumed — a `.tck` states its
+> length in milliseconds and covers the same animation as the `.5ds` beside it, and in 272
+> of the game's 283 pairs the two come to exactly 40 ms a frame. So a scene keyed at 24 or
+> 30 means one thing in Blender and another in game, and it is **refused** rather than
+> written at the wrong speed — by the animation export, the movement export, Check 5DS
+> Animation, and a model exported with Write Its Animation. The **25 fps** button is the
+> one-press fix, and it leaves your keys on the frames they are on.
 
 ## What the export will tell you
 
 | Message | What it means |
 |---|---|
-| **Eased keys** | The game plays straight lines between keys, so anything eased is resampled. The report says how many. |
+| **Eased keys** | The game walks straight from one key to the next and the format keeps no easing, so anything eased plays as a straight line there. The keys are written on the frames you put them on — **nothing is resampled** — and the report says how many are eased. Set them to **Linear** to see in Blender what the game will play. |
 | **Long turns** | A rotation of more than half a circle between two keys plays the short way round in game. **Fix Long Rotation Turns** splits them. |
 | **The animated object count** | A model carries a number saying how many of its frames an animation drives. It follows what the scene has keyed on its own; pin it for a number of your own. |
 

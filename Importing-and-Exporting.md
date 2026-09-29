@@ -25,6 +25,7 @@ Four formats, each with an entry under **File ▸ Import** and **File ▸ Export
 | **Fix Non-Parent-Child Weights** | Corrects vertices weighted to two joints that are not a joint and its own parent. |
 | **Fix Long Rotation Turns** | Splits a rotation of more than half a circle between two keys, which the game would otherwise play the short way round. |
 | **Write Its Animation** | Writes a `.5ds` beside the model from the scene's own actions. |
+| **Write Its Track** | Writes the `.tck` holding where the actor travels while that animation plays, under the same name again. On by default, and available while the animation is being written and an empty in the scene carries movement. |
 
 ## The report
 

@@ -5,7 +5,7 @@ movement tracks and shadows.
 
 | | |
 |---|---|
-| **Add-on version** | 1.0.0 |
+| **Add-on version** | 1.0.1 |
 | **Blender** | 5.2 or newer |
 | **Formats** | `.4ds` models (version 29), `.5ds` animations, `.tck` movement tracks, `.6ds` shadows |
 | **Menu** | `File ▸ Import` / `File ▸ Export`, one entry per format |

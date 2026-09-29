@@ -11,6 +11,7 @@ what changed. Most carry a suggested fix.
 
 | What it says | What to do |
 |---|---|
+| **The scene runs at N frames per second** | The game plays every animation at 25 — one frame every 40 ms — and an animation carries no rate of its own, so keys written from another clock would land somewhere else in time. Press **25 fps** in the 5DS Animation tab; your keys stay on the frames they are on. Refused by the animation export, the movement export, Check 5DS Animation, and a model exported with **Write Its Animation** — that one before a byte of the model is written. |
 | Sector **does not enclose a volume** / **is not a closed mesh** / **has outward-facing normals** | A sector is a room: close the holes it names, and flip the normals inward. |
 | Occluder **is not a closed mesh** | Same reason — it is a volume, not a surface. |
 | Lens flare **has no elements**, or **element(s) N have no material** | A flare draws its elements, and each one draws a material. |
