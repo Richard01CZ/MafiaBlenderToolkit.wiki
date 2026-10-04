@@ -21,11 +21,18 @@ Four formats, each with an entry under **File ▸ Import** and **File ▸ Export
 | Option | What it does |
 |---|---|
 | **Selected Objects Only** | Writes the selection instead of the scene. Every check and message then talks about those objects only. |
-| **Fix >2 Joint Influences** | Corrects vertices weighted to more than the two joints the game allows. |
-| **Fix Non-Parent-Child Weights** | Corrects vertices weighted to two joints that are not a joint and its own parent. |
 | **Fix Long Rotation Turns** | Splits a rotation of more than half a circle between two keys, which the game would otherwise play the short way round. |
 | **Write Its Animation** | Writes a `.5ds` beside the model from the scene's own actions. |
 | **Write Its Track** | Writes the `.tck` holding where the actor travels while that animation plays, under the same name again. On by default, and available while the animation is being written and an empty in the scene carries movement. |
+
+> [!NOTE]
+> Two switches that used to sit here, **Fix >2 Joint Influences** and **Fix
+> Non-Parent-Child Weights**, are gone as of 1.1.0. They did not only change what was
+> written - they rewrote the object's vertex groups as the export ran, where it could not
+> be seen and could not be undone. The export only checks now; weights are put right in
+> the scene with **Fix Weights** in the **4DS Model** tab. A script passing
+> `fix_multi_influences` or `fix_non_parent_child` to the export operator gets an error:
+> drop the argument and call `bpy.ops.ls3d.fix_weights()` first.
 
 ## The report
 

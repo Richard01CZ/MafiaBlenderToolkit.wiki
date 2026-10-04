@@ -19,6 +19,28 @@ shape is stored in the file.
 | **Orthographic** | a box, the same width all the way through, so the projection is one size however far it reaches |
 | **Perspective** | the pyramid inscribed in that box, spreading from the frame's own point, so the projection grows with distance |
 
+**Fit Size To Texture**, in the projector's panel, takes those proportions from one of
+the material's pictures, so a picture the volume's shape does not share stops coming out
+stretched. A material can carry a diffuse, a transparency and an environment image, and
+only you know which the shape should follow, so it asks.
+
+## What it paints, and what it does not
+
+A surface is painted **only while it faces the projector**. One standing on the far side
+of a wall does not light through it, and one standing inside a mesh does not paint that
+mesh's outside. The test is made from the surface's own slope in the volume's own terms,
+so it holds however the projector is turned or stretched.
+
+Two things follow from that, and both have caught people out:
+
+- A receiver whose material is **two-sided** is painted from either side. That is the
+  game's own exception, not ours - a two-sided material has no back to be behind.
+- An object **sized by a negative number** has every face on it turned around, so it
+  takes paint on what looks like its back. Nothing is wrong with the material, and
+  flipping the normals does not move it: the size is what turned them. The viewport
+  follows that, so it agrees with the game, and the export says so when a model carries
+  an object turned inside out that way.
+
 ## Depth Falloff
 
 How the paint is weighted from the near face to the far one.

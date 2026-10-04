@@ -30,8 +30,9 @@ another size stands at its own hip height, not Tommy's.
 ## 3. Weights, or influence boxes
 
 The game plays vertex weights under two rules: **at most two joints per vertex**, and
-those two have to be **a joint and its own parent**. The export can correct both, and
-says what it changed.
+those two have to be **a joint and its own parent**. On top of those, every vertex's
+weights have to **total 1.0**. The export refuses a mesh that breaks any of them and says
+which vertices; **Fix Weights** puts all three right.
 
 Two ways to get there:
 
@@ -46,11 +47,18 @@ Two ways to get there:
 | Tool | What it does |
 |---|---|
 | The handles, in Pose Mode | Six grey ones on the box's faces resize it, three arrows slide it, three rings turn it. Each kind keeps its own distance on screen, so a small box is still easy to hit. |
-| **Handles** (4DS Model tab) | Narrows them to one kind: All, Resize, Move or Turn. |
+| **Set Rest From Pose** | Makes the pose the skeleton. Fit a skeleton by moving its joints in Pose Mode and it is still *resting* where it started - and Blender moves a weighted vertex by the step between the two, so weighting the mesh would drag it about by exactly as far as each joint was moved. Press this before weighting. Constraints are left muted while it runs, so a Track To or an IK cannot be baked into the rest pose. |
+| **Fix Weights** | Puts all three weight rules right, on the selected mesh, in the one order that works: a vertex is cut to its two strongest influences, an unrelated pair is cut to the stronger of the two, and then every vertex's weights are settled to total 1.0. Doing it in any other order undoes itself. It says what it changed, and pressing it again on a clean mesh says there is nothing to put right. |
+| **Resize**, **Move**, **Turn** (4DS Model tab) | Three switches under **Handles**, each on its own, so you can have the arrows without the rings. All three start on. |
 | **Fit Influence Box** | Builds one the way the game's own sit: on the joint, aimed at the joint below it, reaching a fifth of the way there, as wide as the mesh around it. |
 | **Make Weights From Boxes** | Paints what the export would make, so you can see it and change it. Pressing it changes nothing about what gets written. |
 | **Clear All Weights** | Empties the groups and leaves their order alone, so the joints keep their numbering. |
-| **Influence Boxes**, **In Front**, **Joint Size** | Viewport switches only — none of them change what is written. |
+| **Influence Boxes**, **In Front**, **Solid**, **Joint Size**, **Skeleton** | Viewport switches only - none of them change what is written. See **[[Viewport and Overlays]]**. |
+
+> [!IMPORTANT]
+> **The handles on a selected joint belong to its influence box, not to the joint.** They
+> appear on the joint you picked, which is the natural reading and the wrong one. Move the
+> joint itself with Blender's own shortcuts - **G**, **R**, **S**.
 
 ## The limits
 

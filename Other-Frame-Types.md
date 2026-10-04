@@ -27,6 +27,21 @@ A surface that reflects, carrying:
 The panel says which way the surface points: **facing**, **back** or **tilted**. A mirror
 facing the wrong way reflects from behind.
 
+**What It Reflects**, in the **Mirrors** box of the **4DS Model** tab, outlines what the
+mirror would reflect in game. The game's own two tests are made, in its own order: an
+object whose bound sphere is further off than the mirror's reach and its own together
+cannot touch the view box, and whatever survives that is tested corner by corner against
+the box on every axis. What they catch is outlined in the view box's own color, fainter,
+since there can be a roomful.
+
+The same box carries **View Box In Front** and **Solid**, which draw the view box over
+the model and fill its faces.
+
+A mesh switched to **Mirror** through the frame type dropdown is now given a view box it
+can use. It used to get the property defaults, which are three axes of no length: not
+drawn at all, all six handles on top of one another at the object's origin, and nothing
+that could be dragged to open it up again.
+
 ## Lens flares
 
 A stack of sprites drawn along a line from a light. Each element needs a **material** —

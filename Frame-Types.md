@@ -48,11 +48,16 @@ A Visual frame carries one of nine sub-types:
 
 ## What the viewport draws
 
-The add-on draws what the file describes but Blender shows nothing for — dummy boxes,
+The add-on draws what the file describes but Blender shows nothing for - dummy boxes,
 mirror bounds and view boxes, projector volumes **and the texture they paint**, what a
-light reaches, each joint's influence box, and the frame an armature stands on. Every box carries a dot at its
-middle, and a box that does not sit on what it belongs to is joined to it by a dashed
-line, following Blender's own **Relationship Lines** overlay.
+light reaches, each joint's influence box and the lines joining it to the joint above,
+and the frame an armature stands on. Every box carries a dot at its middle, and a box
+that does not sit on what it belongs to is joined to it by a dashed line, following
+Blender's own **Relationship Lines** overlay.
+
+Each kind can be drawn as an **outline or as filled faces**, and each can be drawn **in
+front** of the model, on its own switch - and a mirror can outline what it would reflect
+in game. They are all in the **4DS Model** tab: **[[Viewport and Overlays]]**.
 
 Objects are colored by what they are: sectors and occluders as wireframes, portals in
 violet, skinned meshes in pink.

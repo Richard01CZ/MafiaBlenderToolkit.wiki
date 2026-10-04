@@ -2,7 +2,7 @@
 
 ## Installing
 
-1. Download `mafia-toolkit-1.0.2.zip` from
+1. Download `mafia-toolkit-1.1.0.zip` from
    [Releases](https://github.com/Richard01CZ/MafiaBlenderToolkit/releases).
 2. In Blender: **Edit ▸ Preferences ▸ Add-ons ▸ Install from Disk**, pick the zip.
 3. Switch it on.

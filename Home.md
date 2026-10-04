@@ -5,7 +5,7 @@ movement tracks and shadows.
 
 | | |
 |---|---|
-| **Add-on version** | 1.0.2 |
+| **Add-on version** | 1.1.0 |
 | **Blender** | 5.2 or newer |
 | **Formats** | `.4ds` models (version 29), `.5ds` animations, `.tck` movement tracks, `.6ds` shadows |
 | **Menu** | `File ▸ Import` / `File ▸ Export`, one entry per format |
@@ -29,6 +29,7 @@ movement tracks and shadows.
 - **[[Frame Types]]** — what a frame is, which types exist, what the viewport draws
 - **[[Objects and LODs]]** — meshes, the LOD suffix rule, instances
 - **[[Materials]]** — the three texture boxes, color keys, animated textures
+- **[[Viewport and Overlays]]** - every switch that draws what the file holds
 
 ### Frame types in detail
 - **[[Sectors and Portals]]**

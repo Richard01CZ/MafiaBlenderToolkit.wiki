@@ -17,6 +17,36 @@ upper case.
 The mesh is not called **`base`**, or the armature is not standing at hip height. See
 **[[Armatures and Skinning]]** — press **Set Default Mesh Origin**.
 
+## Weighting my character drags the mesh out of shape
+
+The skeleton was fitted by moving its joints in **Pose Mode**, so it is still *resting*
+where it started - and Blender moves a weighted vertex by the step between the two. Press
+**Set Rest From Pose** in the **4DS Model** tab before weighting. See
+**[[Armatures and Skinning]]**.
+
+## The export refuses my weights and the suggested fix does not clear them
+
+Select the mesh and press **Fix Weights**. Blender's own Limit Total and Normalize All
+can report that they finished and leave every vertex exactly as it was, which is why the
+button exists. The two auto-fix switches that used to sit in the export dialog are gone -
+the export only checks now.
+
+## My projector lights through a wall, or paints the outside of a mesh
+
+It should not, and does not: a surface is painted only while it faces the projector. Two
+things make it look as though it does. A receiver whose material is **two-sided** is
+painted from either side, which is the game's own rule. And an object **sized by a
+negative number** has every face on it turned around, so it takes paint on what looks
+like its back - flipping the normals will not move that, because the size is what turned
+them. See **[[Projectors]]**.
+
+## My projector's picture comes out stretched
+
+The volume's scale *is* the size of the projection, so a picture whose proportions it
+does not share is squeezed to fit. Press **Fit Size To Texture** in the projector's panel
+and pick which of the material's images the shape should follow.
+
+
 ## The export refuses and I do not understand why
 
 Press **Check 4DS Scene** and read the whole report in the system console. Every refusal
