@@ -15,6 +15,12 @@ A quad that turns to face the camera: freely, or around one axis. The Add menu b
 upright kind, turning around the vertical axis, which is what 199 of the game's 293
 billboards do.
 
+A billboard is also the only visual type that can use the material's **Dummy Frame**
+environment mapping, which pins a reflection across a dummy's own box and lets the
+billboard's turning decide which part of it shows. It needs a Dummy-type **sibling**
+under the billboard's own parent - **[[Materials#dummy-frame-mapping|Dummy Frame
+mapping]]** has the whole of it, step by step.
+
 ## Mirrors
 
 A surface that reflects, carrying:

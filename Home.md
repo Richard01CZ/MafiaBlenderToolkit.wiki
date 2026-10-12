@@ -28,7 +28,7 @@ movement tracks and shadows.
 ### Core concepts
 - **[[Frame Types]]** — what a frame is, which types exist, what the viewport draws
 - **[[Objects and LODs]]** — meshes, the LOD suffix rule, instances
-- **[[Materials]]** — the three texture boxes, color keys, animated textures
+- **[[Materials]]** - the three texture boxes, color keys, animated textures, environment mapping
 - **[[Viewport and Overlays]]** - every switch that draws what the file holds
 
 ### Frame types in detail
