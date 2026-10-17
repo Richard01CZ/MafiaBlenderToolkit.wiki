@@ -90,6 +90,13 @@ A projector has no mesh and so no material slot, and never appears in Blender's 
 tab. Edit it from **Material Settings** inside the projector's own panel, and use the
 **+** beside the picker to make one set up the way the game reads it.
 
+The panel also carries:
+
+| | What it is |
+|---|---|
+| **Projection Mode** | The raw stored mode, which packs the volume shape, the depth falloff and the blend into one number. The three dropdowns above are views onto it; this is shown for reading a file's own value, and the panel says plainly when a file carries a number it has no name for. |
+| **Projected Material** | Shows the projector's material settings inline, since a projector has no material slot of its own and never appears in Blender's Material tab. |
+
 ## Seeing it in Blender
 
 The viewport paints the projector onto the surfaces it covers, with the volume shape, the

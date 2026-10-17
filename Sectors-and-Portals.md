@@ -20,11 +20,39 @@ on. **Add ▸ 4DS ▸ Portal** builds one on the selected sector.
 The eight-corner limit is real — the outline is stored in a fixed slot of eight, so a
 ninth does not fit.
 
-## Their own switches
+## A portal's own settings
 
-Sectors and portals carry a panel of their own. Two bits belong to the engine and are
-refused on export if you set them: the **Parsing** and **Prepared** bits, which the game
-sets at load time for its own bookkeeping.
+Besides the outline itself, a portal carries four numbers and a few switches in
+**Properties ▸ Object ▸ 4DS Object Properties**:
+
+| | What it is |
+|---|---|
+| **View Distance** | How far the game keeps looking through this opening, in meters. The file stores the *square* of it, which the panel also shows as **Raw Value (squared)** when raw flag values are switched on. |
+| **Second Range** | The portal's other stored range. |
+| **Enable** | The opening can be seen through. Off seals it like a solid wall and the sector beyond is not drawn. Enabling one side enables the matching portal on the other. |
+| **Far Cull** | Past the View Distance, stop looking through this opening at all. Without it the sector behind is still drawn, as barely visible. |
+| **Imported Plane Normal**, **Imported Plane Distance** | The plane the file carried, kept for reference. The export recomputes the plane from the outline itself, so reshaping the portal is enough - these are not what gets written, and the panel says so. |
+
+## A sector's own switches
+
+| | What it does |
+|---|---|
+| **Occluder** | Use the sector's own shape to hide what is behind it, without a separate hull. See **[[Occluders]]**. |
+| **Skip Nested Objects When Barely Visible** | Cuts the sector's contents back while it is only glimpsed through a small opening. Never used by the game. |
+| **Echo Settings Pending** | Says the sector's echo settings have not been applied yet. |
+| **Group Mask** | The sector's second flag word, kept as found. |
+
+Two bits belong to the engine and are **refused on export** if you set them: **Parsing**
+and **Prepared**, which the game sets at load time for its own bookkeeping. The rest of
+the word is the engine's own state - what has been visited, what is fading, which of its
+own four sectors this is - and is written back exactly as it came in.
+
+A portal carries engine state of its own in the same way. Two are worth knowing about
+because the export warns when they are saved on: **Occluded**, which the game only clears
+while an occluder pass runs, so a portal saved with it on can stay blocked in a sector
+that has no occluders; and **Divides Sector**, which makes the game report a fault that
+is not there.
+
 
 ## Seeing them in Blender
 

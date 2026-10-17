@@ -5,15 +5,17 @@ Everything the Add ▸ 4DS menu builds that has a page of its own elsewhere is l
 
 ## Occluders
 
-A closed volume that hides what is behind it. Same rule as a sector: it has to be closed,
-and the export says how many open edges it found. It is written as a bare hull — no
-materials, no UVs — so material settings on one would never reach the file.
+A closed, invisible volume that hides what is behind it. Its own page:
+**[[Occluders]]**.
+
 
 ## Billboards
 
 A quad that turns to face the camera: freely, or around one axis. The Add menu builds the
-upright kind, turning around the vertical axis, which is what 199 of the game's 293
-billboards do.
+upright kind, turning around the vertical axis, which is the usual one.
+
+**Rotation Mode** picks whether it turns on every axis or around one fixed axis, and
+**Rotation Axis** is that axis - X, Y or Z - used by the single-axis mode.
 
 A billboard is also the only visual type that can use the material's **Dummy Frame**
 environment mapping, which pins a reflection across a dummy's own box and lets the
@@ -48,12 +50,43 @@ can use. It used to get the property defaults, which are three axes of no length
 drawn at all, all six handles on top of one another at the object's origin, and nothing
 that could be dragged to open it up again.
 
+The mirror's own numbers sit beside the boxes:
+
+| | What it is |
+|---|---|
+| **Color** | The tint the reflection is drawn through. |
+| **Active Range** | How far away the mirror still reflects. |
+| **Center**, **X Axis**, **Z Axis** | The view box, as a middle point and two axes. Editable by hand here, or dragged by the six handles in the viewport, or fitted with **Fit View Box**. |
+
+The panel also says which way the surface points - **facing**, **back** or **tilted** -
+and warns when the view box sits behind the mirror surface, where it would reflect
+nothing.
+
 ## Lens flares
 
-A stack of sprites drawn along a line from a light. Each element needs a **material** —
-the export refuses a flare with an element that has none, and one with no elements at
-all. **Add ▸ 4DS ▸ Sun Flare** builds the one the game's daytime skies carry, materials
-and all.
+A stack of textured quads drawn along a line from a light.
+
+**One element** is a lamp: it is drawn at the object's own position, growing and fading
+with distance. **Two or more** make a directional flare - the object's position is then
+read as a *direction*, and the elements are spread along the line running from the middle
+of the screen out towards it.
+
+The elements are a list in **Properties ▸ Object ▸ 4DS Object Properties**:
+
+| | What it does |
+|---|---|
+| **Add Flare Element**, **Remove Flare Element** | Add to or take from the list. |
+| **Move Flare Element** | Reorder it - the order is the order they are written. |
+| **Axis Offset** | Where the element sits along the flare's line. |
+| **Element Material** | Shows the selected element's material settings inline, so a flare can be built without leaving the panel. |
+
+Each element **needs a material**: the export refuses a flare with an element that has
+none, and one with no elements at all. **New 4DS Material** beside the picker makes one
+set up the way the game reads it.
+
+**Add ▸ 4DS ▸ Sun Flare (preset)** builds the one the game's daytime skies carry,
+materials and all.
+
 
 ## Projectors
 

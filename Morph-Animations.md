@@ -35,3 +35,16 @@ vertex group, where Blender's own tools reach it.
   applies regions in order and the last write wins, so overlapping regions would
   otherwise let a later basis overwrite an earlier pose.
 - Per-target normals are stored alongside positions and preserved.
+
+## The buttons
+
+| | What it does |
+|---|---|
+| **Add Existing Shape Key**, **Pick Shape Key** | Bring a shape key the mesh already has into the group as a target, rather than making a new one. |
+| **Transfer Morph** | Copy a morph set-up onto another mesh. |
+| **Toggle Morph Selection** | Select the vertices the group's region covers, so it can be seen and edited in Edit Mode. |
+| **Make Basis** | Make the selected target the group's basis - the shape the others are measured from. |
+
+The arrows beside the lists reorder groups and targets. Order is what gets written, so it
+is worth keeping deliberate.
+

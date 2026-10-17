@@ -29,10 +29,14 @@ movement tracks and shadows.
 - **[[Frame Types]]** — what a frame is, which types exist, what the viewport draws
 - **[[Objects and LODs]]** — meshes, the LOD suffix rule, instances
 - **[[Materials]]** - the three texture boxes, color keys, animated textures, environment mapping
+- **[[Material Flags]]** - every bit of the material word, grouped by subject
+- **[[Render and Culling Flags]]** - what an object receives, what it is left out of, whether it is drawn
+- **[[User Properties]]** - the text a frame carries, and what reads it
 - **[[Viewport and Overlays]]** - every switch that draws what the file holds
 
 ### Frame types in detail
 - **[[Sectors and Portals]]**
+- **[[Occluders]]**
 - **[[Dummies and Targets]]**
 - **[[Lights]]** — the kinds, the falloff band, the cones, the mode switches
 - **[[Projectors]]** — the volume, the falloff, the blends, what the material gives it
@@ -59,8 +63,8 @@ The wiki is the short form. In the repository:
 - **LS3D-4DS-Flag-Usage.html** — which flags the game's models really use
 - **LS3D-4DS-Joint-Viewer.html** — a browser view of a model's joints and weights
 
-## ✅ What it is tested against
+## What it is tested against
 
-Every model, animation, movement track and shadow the game ships: 3,125 models,
-2,695 animations, 293 tracks and 37 shadows, round-tripped byte for byte where the
-format allows it.
+Every model, animation, movement track and shadow the game ships, round-tripped byte for
+byte where the format allows it.
+

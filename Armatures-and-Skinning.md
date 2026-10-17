@@ -51,6 +51,8 @@ Two ways to get there:
 | **Fix Weights** | Puts all three weight rules right, on the selected mesh, in the one order that works: a vertex is cut to its two strongest influences, an unrelated pair is cut to the stronger of the two, and then every vertex's weights are settled to total 1.0. Doing it in any other order undoes itself. It says what it changed, and pressing it again on a clean mesh says there is nothing to put right. |
 | **Resize**, **Move**, **Turn** (4DS Model tab) | Three switches under **Handles**, each on its own, so you can have the arrows without the rings. All three start on. |
 | **Fit Influence Box** | Builds one the way the game's own sit: on the joint, aimed at the joint below it, reaching a fifth of the way there, as wide as the mesh around it. |
+| **Add Influence Box**, **Remove Influence Box** | Give the selected joint a box, or take its box away. A joint with neither a box nor painted weights is refused on export. |
+| **Add Missing Influence Boxes** | Gives every joint of the armature that has no box the default one, in a single press. |
 | **Make Weights From Boxes** | Paints what the export would make, so you can see it and change it. Pressing it changes nothing about what gets written. |
 | **Clear All Weights** | Empties the groups and leaves their order alone, so the joints keep their numbering. |
 | **Influence Boxes**, **In Front**, **Solid**, **Joint Size**, **Skeleton** | Viewport switches only - none of them change what is written. See **[[Viewport and Overlays]]**. |

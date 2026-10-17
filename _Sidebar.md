@@ -9,10 +9,14 @@
 - [[Frame Types]]
 - [[Objects and LODs]]
 - [[Materials]]
+- [[Material Flags]]
+- [[Render and Culling Flags]]
+- [[User Properties]]
 - [[Viewport and Overlays]]
 
 **Frame Types**
 - [[Sectors and Portals]]
+- [[Occluders]]
 - [[Dummies and Targets]]
 - [[Lights]]
 - [[Projectors]]

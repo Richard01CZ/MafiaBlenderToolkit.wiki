@@ -62,3 +62,18 @@ output can be picked out of a shared console.
 The export assembles the entire file in memory and checks it before a single byte is
 written, then writes to a temporary file and moves it into place. A failed export leaves
 whatever was there untouched — no half file, no leftover.
+
+## The other three formats
+
+The dialogs for the other three are short, because the files are.
+
+| | What it does |
+|---|---|
+| **Import 5DS** / **Export 5DS** | One animation for a model, keyed by frame name. The model has to be in the scene first - an animation on its own has nothing to key. |
+| **Import TCK** / **Export TCK** | The movement track beside an animation. See **[[Animations and Movement]]**. |
+| **Import 6DS** / **Export 6DS** | The shadow mesh. Pieces come in with **Shadow Piece** already on, each named after the frame it casts for. See **[[Shadows]]**. |
+
+A `.5ds`, a `.tck` and a `.6ds` all live **beside** the model rather than inside it, and
+all three are matched to it **by frame name**. Export the model first, then these, into
+the same folder.
+

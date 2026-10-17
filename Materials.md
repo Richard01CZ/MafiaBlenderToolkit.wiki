@@ -28,9 +28,23 @@ game's textures are. The preview in Blender cuts exactly what the game cuts.
 ## Animated textures
 
 A material can play a sequence: `FIRE00.BMP`, `FIRE01.BMP` and on. Only the last two
-digits change, and the count and period live on the material. The panel says which files
-it expects and how many it found, and offers **Fix Texture File** where one of them is
-written in a way the game misreads.
+digits change - they are the counter, so the name you set is frame 00, and two digits
+means 100 frames is the ceiling.
+
+| | What it does |
+|---|---|
+| **Frames**, **Frame Time**, **Loop Back To** | How many frames, how long each is held, and which frame it returns to. A loop-back of -1 picks a frame at random each interval. |
+| **Info** | Shows exactly how the frame files have to be named, worked out from the name you have set. |
+| **Fix Frame Files** | Renames the files on disk into the form the game reads. |
+| **Fix Texture File** | Offered where one file of the sequence is written in a way the game misreads. |
+| **Pause** | Stops the preview cycling in Blender. It changes nothing that is written. |
+
+The panel says which files it expects and how many of them it found.
+
+
+The environment texture has the same three settings again - **Env Frames**,
+**Env Frame Time**, **Env Loop Back To** - on a channel of its own. The flags that switch
+the two channels on are **Anim Diffuse** and **Anim Alpha**; see **[[Material Flags]]**.
 
 > [!NOTE]
 > A model holds **file names**, not textures. Anything you use has to exist in the game's
@@ -133,6 +147,13 @@ square.
 
 ## Flags
 
-Every bit of the flag word is listed in **LS3D-4DS-Flag-Usage.html** in the repository,
-with how many of the game's own models actually set it. Bits the engine keeps to itself
-are written back exactly as they came in.
+Every bit of the material word is listed in **[[Material Flags]]**, grouped by subject.
+Bits the engine keeps to itself are written back exactly as they came in.
+
+## Making and clearing materials
+
+| | What it does |
+|---|---|
+| **New 4DS Material** | Makes a material already set up the way the game reads one. It is the **+** beside any material picker in the 4DS panels, including a projector's and a flare element's, which have no material slot of their own. |
+| **Clear Material Slots** | Empties an object's material slots. In the right-click menu of the material list. |
+

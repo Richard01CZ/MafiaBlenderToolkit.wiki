@@ -17,9 +17,7 @@ that the animation names, it moves. It all lives in the **5DS Animation** sideba
 > [!IMPORTANT]
 > **Twenty-five frames a second, and nothing else.** An animation numbers its keys in
 > frames and carries no rate of its own: the game spaces them 40 ms apart and there is
-> nowhere in the file to say otherwise. Measured rather than assumed — a `.tck` states its
-> length in milliseconds and covers the same animation as the `.5ds` beside it, and in 272
-> of the game's 283 pairs the two come to exactly 40 ms a frame. So a scene keyed at 24 or
+> nowhere in the file to say otherwise. So a scene keyed at 24 or
 > 30 means one thing in Blender and another in game, and it is **refused** rather than
 > written at the wrong speed — by the animation export, the movement export, Check 5DS
 > Animation, and a model exported with Write Its Animation. The **25 fps** button is the
@@ -44,6 +42,15 @@ events** carry free text the game hands straight to whatever is listening.
 > An even number of cues on a frame makes the game read them one value out of step — the
 > check says so.
 
+The buttons, in the **5DS Animation** tab:
+
+| | What it does |
+|---|---|
+| **Add Event Cue**, **Remove Event Cue** | Put a cue on the current frame, or take the selected one off. |
+| **Move Event Cue** | Move a cue to another frame. |
+| **Jump To Cue** | Put the playhead on the selected cue's frame. |
+| **Add Named Event**, **Remove Named Event** | The free-text kind, handed straight to whatever is listening. |
+
 ## The movement track
 
 A `.tck` beside the animation holds **where the actor travels** while it plays. In Blender
@@ -52,3 +59,38 @@ the empty, and the travel is what you keyed.
 
 The tab names which empty is carrying it. The export refuses plainly if the model is not
 under it — the travel would never reach it.
+
+## The rest of the 5DS Animation tab
+
+An animation is a Blender action, so the tab is mostly about which action is the one being
+written.
+
+| | What it does |
+|---|---|
+| **Make Active** | Puts that action on the object, so it is the one the viewport plays and the one the export writes. |
+| **Every Action** | Lists every action in the file rather than only the ones belonging to this model. |
+| **Unload Animation** | Takes the loaded animation off the model and leaves the model alone. |
+| **Delete Animation** | Removes the action itself. |
+| **Fit Scene Range To Keys** | Sets the scene's start and end to the first and last key, so the timeline covers exactly the animation. |
+| **Set Scene To 25 fps** | The one-press fix for the rate rule above. It leaves your keys on the frames they are on. |
+| **Animated Objects** / **Follow The Scene** | The count the model claims. **Follow The Scene** keeps it matched to what is actually keyed; **Count Set By Hand** holds whatever you typed. The count matters: a model claiming animated objects with no `.5ds` beside it fails to load outright, and every `scene2.bin` entry for it fails with it. |
+
+### Key flags
+
+Each track carries flags saying which kinds of key it holds - movement, rotation, scale.
+
+| | What it does |
+|---|---|
+| **Automatic Key Flags** | Works them out from the keys the track actually has. |
+| **Key Flags** | Set them by hand instead. This can claim a kind of key the track has not got, or leave keyed movement out of the file, so it is off by default. |
+
+### Movement track
+
+| | What it does |
+|---|---|
+| **Use As Movement Track** | Marks an empty as the one carrying the travel. One per scene, because a `.tck` holds a single track. |
+| **Show Track's Movement** | Whether the travel moves the model in the viewport. Off holds it in place, which is easier to animate against; nothing is moved and it comes straight back. |
+| **Movement Sampled Every**, **Sample Every** | Milliseconds between one movement sample and the next. The game's own tracks use 20, some 10 or 40. |
+| **Hands Over From** | Where this animation leaves the actor for the next one to take over. |
+| **Picked Up At** | Where this animation wants the actor to be when it takes over. |
+

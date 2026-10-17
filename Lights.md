@@ -51,6 +51,18 @@ the engine's own default.
 
 Bits of that word nothing reads are carried back out exactly as they came in.
 
+The fields themselves, by the names the panel puts on them:
+
+| | What it is |
+|---|---|
+| **Type** | Which kind of light. **Stored Type** shows the raw number where a file carries one the panel has no name for. |
+| **Color**, **Power** | The light's color, and the multiplier on it. On the fog kinds the color field is labelled **Fog Color**. |
+| **Near Range**, **Far Range** | The falloff band. The panel warns when Far is nearer than Near, which runs the fade backwards. On the fog kinds these are labelled **Start %** and **Thickest %**, or **Density** where only one is read. |
+| **Near Distance**, **Far Distance** | The same band in meters, for typing a distance rather than a stored value. |
+| **Inner Cone**, **Outer Cone** | A spot's two angles, as **full angles, not half-angles** - the panel says so, and warns when Inner is wider than Outer, which leaves the beam no soft edge. |
+| **Inner Cone Radius**, **Outer Cone Radius** | The same two as a radius at the light's reach, for setting a beam by how wide it lands. |
+| **Aim At Target** | Turns the light to face the other selected object, or the 3D cursor when the light is all that is selected. |
+
 ## Seeing it in Blender
 
 The viewport draws what the file describes and Blender would not: the cone, the falloff
