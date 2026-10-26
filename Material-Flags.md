@@ -43,7 +43,7 @@ All three, and the **Env Intensity** slider beside them, are covered in
 | Flag | What it does |
 |---|---|
 | **Double Sided** | Disables backface culling. It is also what makes a surface take projector paint from either side - see **[[Projectors]]**. |
-| **Tint By Material Color** | Multiplies the surface by the material's own ambient, diffuse and emission colors. With it off, a textured material ignores those colors and the texture is drawn untinted. Never used by the game. |
+| **Tint by Colors** | Multiplies the surface by the colors in the Material Colors box - diffuse, ambient and emission. With it off, a textured material ignores them and the texture is drawn untinted. Never used by the game. |
 | **Disable U Tiling** | Clamps texture addressing horizontally instead of repeating. |
 | **Disable V Tiling** | Clamps texture addressing vertically instead of repeating. |
 
