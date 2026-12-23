@@ -1,38 +1,70 @@
 # User Properties
 
 Every frame can carry a short piece of **text**, and so can every joint. The game reads
-it when it loads the model, and some of the words in it set the very flags the panels
-expose.
+some of these texts: which part of a car dents, which part of a door is glass, how wide a
+skid mark is. The rest are left over from how the original models were made, and the game
+never looks at them.
 
 The field is **User Props**, in **Properties ▸ Object ▸ 4DS Object Properties**; a
 joint's own is in the bone panel.
 
 ## How it is written
 
-Plain words, **comma-separated**, up to **255 bytes**. A few take a number or a pair of
-numbers in square brackets after the word. Case matters for some of them - `no_fog` is
-lower case, `NO_MIRROR` upper - so copy the spelling exactly.
+Up to **255 bytes**. Each text has a form of its own - a plain word, something in square
+brackets, a code between semicolons - and most have to be spelled exactly, upper and lower
+case included, so copy one from a model that works.
 
 ```
-no_fog, z_bias
+[DEFORM BODY,I]
 ```
+
+One field can hold several, separated by commas. A few, such as `RAIL_COLL`, count only
+when they are the whole text.
+
+## What the game reads
+
+The ones you are most likely to want:
+
+| Text | Where it goes | What it does |
+|---|---|---|
+| `[DEFORM BODY]`, `[DEFORM GLASS]`, `[DEFORM BUMPER]` and others | A car's meshes | Makes the mesh a damage zone: it dents, cracks or falls off. |
+| `[15]` | The dummy a car's wheel hangs from | The width of that wheel's skid mark, in centimeters. |
+| `glass` | Part of a door | The part shatters when it is shot or hit. |
+| `;M50N17I6;` | A piece of breakable scenery | The piece's mass, material and sound. |
+| `RAIL_DOOR1_L`, `RAIL_COLL` and others | Frames of a tram or a metro train | Its doors, seats, boarding points and collision. |
+| A number | The `muzzle` dummy of a weapon | Which effect is the muzzle flash. |
+
+## Words that match a flag
+
+Many of the game's own models carry these beside a flag of the same meaning:
+
+| Word | Flag it goes with |
+|---|---|
+| `no_fog` | **No Fog** on |
+| `z_bias` | **Z-Bias** on |
+| `no_shadow` | **Shadows on Diffuse** off |
+| `no_proj` | **Projection on Diffuse** off |
+| `AV_LIGHT` | **Flat Lighting** on |
+| `NO_MIRROR` | **No Mirror** on |
+
+**They do nothing in game.** The game goes by the flag alone, so typing the word sets
+nothing and deleting it changes nothing. The two do not always agree, either: the game's
+breakable paintings say `z_bias` and have **Z-Bias** off. Set the flag instead - see
+**[[Render and Culling Flags]]**.
+
+The same goes for words that name a kind of frame, such as `SECT` or `MRPH`. The frame
+type and visual type in the panel are what counts.
 
 ## What the add-on does with it
 
 **Nothing.** The text is read from the file, shown in the panel, and written back exactly
-as it came in. The add-on does not parse it, does not act on it, and does not check it -
-so a misspelled word is kept as a misspelled word and the game ignores it, with no
-warning from here.
-
-> [!IMPORTANT]
-> Several of these words set flags that are **also** switches in the panels - `z_bias`
-> sets **Z-Bias**, `no_fog` sets **No Fog**, `no_shadow` clears **Shadows on Diffuse**.
-> The game applies the text on load, so where the two disagree the text wins. If a flag
-> will not stay the way you set it in game, look at the user properties as well:
-> **[[Render and Culling Flags]]**.
+as it came in. The add-on does not act on it and does not check the spelling - so a
+misspelled word is kept as a misspelled word and the game ignores it, with no warning
+from here. Only the length is checked: the export refuses a text over 255 bytes rather
+than cutting it.
 
 ## Which words exist
 
-The full list - every word the game looks for, what it sets, which frame types it is read
-on, and the forms that take a bracketed number - is **LS3D-4DS-User-Properties.html** in
-the repository. It is a long reference and is not repeated here.
+The full list - every text found in the game's models, which frames it goes on, what the
+game does with it, and which ones it never looks at - is **LS3D-4DS-User-Properties.html**
+in the repository. It is a long reference and is not repeated here.

@@ -51,7 +51,8 @@ changes nothing.
 > **Enable** off is a common reason a part vanishes in game with no error at all, since
 > it takes collision and sound with it. See **[[Troubleshooting]]**.
 
-## Where else they come from
+## Words that look like flags
 
-The same flags can be set by **user properties** - text the model carries, which the game
-reads when it loads it. See **[[User Properties]]**.
+Many of the game's models also carry a word such as `no_fog` or `z_bias` in their **user
+properties**. It does not set the flag: the game goes by the flags here alone. See
+**[[User Properties]]**.

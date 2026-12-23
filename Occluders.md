@@ -34,4 +34,4 @@ game never draws it either.
 
 A sector carries an **Occluder** switch of its own, which uses the sector's shape to hide
 what is behind it without a separate hull. See
-**[[Sectors-and-Portals#their-own-switches|Sectors and Portals]]**.
+**[[Sectors and Portals|Sectors-and-Portals#a-sectors-own-switches]]**.

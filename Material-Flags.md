@@ -19,7 +19,7 @@ they are dropdowns and a slider, not checkboxes.
 | **Env Mapping Mode** | How the reflection's coordinates are worked out. |
 
 All three, and the **Env Intensity** slider beside them, are covered in
-**[[Materials#environment-mapping|Environment mapping]]**.
+**[[Environment mapping|Materials#environment-mapping]]**.
 
 ## Which textures are used
 
@@ -68,7 +68,7 @@ These say how the texture is read in. Two of them reach further, as their rows s
 | **Anim Alpha** | Step the alpha texture through its own frames. Does nothing without **Anim Diffuse**. |
 
 How the frames are named, and the count and period that go with them, are in
-**[[Materials#animated-textures|Animated textures]]**.
+**[[Animated textures|Materials#animated-textures]]**.
 
 ## Draws as
 

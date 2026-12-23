@@ -67,7 +67,7 @@ A rotation of more than half a circle between two keys plays the short way in ga
 
 A light lights the sectors that **list it**, and that list lives in the mission's
 `scene2.bin`, not in the model — so a light exported in a model never comes on by itself.
-**[[Lights#switching-it-on-in-game|Switching it on in game]]** has both halves of what has
+**[[Switching it on in game|Lights#switching-it-on-in-game]]** has both halves of what has
 to agree, and the light panel says the same under **Switching It On in scene2.bin**.
 
 The two that catch people: **Enable** off in the object's Culling flags, which also takes
