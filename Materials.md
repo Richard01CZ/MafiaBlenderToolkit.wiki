@@ -43,8 +43,9 @@ The panel says which files it expects and how many of them it found.
 
 
 The environment texture has the same three settings again - **Env Frames**,
-**Env Frame Time**, **Env Loop Back To** - on a channel of its own. The flags that switch
-the two channels on are **Anim Diffuse** and **Anim Alpha**; see **[[Material Flags]]**.
+**Env Frame Time**, **Env Loop Back To** - on a channel of its own. **Anim Diffuse**
+switches both channels on, and **Anim Alpha** steps the alpha texture along with the
+diffuse one; see **[[Material Flags]]**.
 
 > [!NOTE]
 > A model holds **file names**, not textures. Anything you use has to exist in the game's
@@ -70,8 +71,10 @@ to frame), *Blend by Amount*, *Blend by Alpha*, *Multiply*, *Multiply Twice*, *A
 
 **The mapping modes**: the two **Reflect** modes follow the camera and are what chrome
 and glass use - *Reflect XY*, with Z as the pole, is the upright sphere map and the usual
-choice. The three **Planar** modes project from world position and stay put as the object
-moves. The sixth, **Dummy Frame**, is unlike all of them.
+choice. The three **Planar** modes project from world position, so the picture stays put as
+the object moves - except on a plain Object, which works its place out once, when it is
+first drawn, and carries the picture with it from then on. The sixth, **Dummy Frame**, is
+unlike all of them.
 
 ## Dummy Frame mapping
 

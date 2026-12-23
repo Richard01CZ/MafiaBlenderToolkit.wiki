@@ -14,21 +14,21 @@ field showing the byte as hex, for reading a file's own value.
 |---|---|
 | **Flat Lighting** | Averages vertex lighting into one value across the whole object. |
 | **No Mirror** | Leaves the object out of mirror reflections. |
-| **Managed LOD** | Picks the detail level from texture residency instead of camera distance. Never used by the game. |
+| **Managed LOD** | Picks the detail level by distance as usual, then moves to one whose texture is already loaded. Only the texture changes with it: the first level's shape is drawn at every distance. Never used by the game. |
 | **World Space Geometry** | Skips the frame transform, because the vertices are already in world space. Never used by the game. |
 
 ## Visual flags
 
 | Flag | What it does |
 |---|---|
-| **Renderable Object** | Marks the visual as one of the engine's object family - everything but a mirror. Off leaves it out of mirror reflections and out of pre-built detail levels. The export sets it to match the type. |
+| **Renderable Object** | Marks the visual as one of the object family - every type but a mirror and a projector. Off leaves it out of mirror reflections and out of pre-built detail levels. The export sets it to match the type. |
 | **Z-Bias** | Draws the object with its depth pulled toward the camera, so where its faces are coplanar with another surface it wins the depth test rather than fighting over the pixels. A fixed step, not a distance. |
 | **Shadows on Diffuse** | The object receives dynamic shadows on solid faces. Off means it takes no shadow at all. |
 | **Shadows on Alpha** | Shadows fall on see-through faces as well. Needs **Shadows on Diffuse**. Never used by the game. |
-| **Projection on Diffuse** | The object receives projected textures - headlights, bullet holes, projected shadows - on solid faces. |
+| **Projection on Diffuse** | The object receives what projectors paint - headlights, bullet holes, blood, tire marks - on solid faces. Shadows have their own two flags above. |
 | **Projection on Alpha** | Projections land on see-through faces as well. Needs **Projection on Diffuse**. Never used by the game. |
 | **No Fog** | Excludes the object from the sector's fog. |
-| **Skip Two-Sided Collision** | Leaves the object out of collision queries tagged two-sided. The game never tags one, so this changes nothing. Never used by the game. |
+| **Optional to Hit** | Leaves the object out of collision tests that skip optional objects. The game makes no such test, so this changes nothing. Never used by the game. Called *Skip Two-Sided Collision* up to 1.1.0. |
 
 > [!NOTE]
 > **See-through faces** means any face group whose material is color-keyed, alpha

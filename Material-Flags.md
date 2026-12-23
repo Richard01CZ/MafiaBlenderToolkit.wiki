@@ -26,7 +26,7 @@ All three, and the **Env Intensity** slider beside them, are covered in
 | Flag | What it does |
 |---|---|
 | **Use Diffuse Texture** | Use the diffuse texture. Off leaves its name out of the file. |
-| **Use Alpha Texture** | Use a separate texture for transparency. Needs **Alpha Enable**. |
+| **Use Alpha Texture** | Blends the surface with what is behind it, as see-through as a second texture says. **Color Key**, **Alpha Additive** and **Alpha in Texture** each take that texture's place, and its name is then left out of the file. |
 | **Use Environment Texture** | Use the environment texture. |
 
 ## Transparency
@@ -35,36 +35,36 @@ All three, and the **Env Intensity** slider beside them, are covered in
 |---|---|
 | **Color Key** | Treats the texture's key color as fully transparent. The key is the first entry of an 8-bit texture's palette - repaint that entry to change it. A texture with no palette keys on pixels with no blue instead. |
 | **Alpha Additive** | Adds the texture to what is behind it, so black turns invisible. |
-| **Alpha Enable** | Keeps the texture's pixels in memory after loading. It does not make a surface transparent, and the preview does not change with it. |
-| **Truecolor Texture** | Loads the texture at full color depth instead of through a palette. Never used by the game. |
+| **Seen Through** | Where the texture is see-through, enemies can look through a car, door or train, and a lamp's glow and baked light pass through any object. With it off, only the material's Opacity counts for them. It does not make a surface transparent, and the preview does not change with it. Called *Alpha Enable* up to 1.1.0. |
+| **Alpha in Texture** | The diffuse texture carries its own transparency: the alpha channel of a 32-bit image, or the top bit of a 16-bit one. An 8-bit or 24-bit image has none to give. Works together with **Use Alpha Texture** or **Color Key**. Never used by the game. Called *Truecolor Texture* up to 1.1.0. |
 
 ## The surface
 
 | Flag | What it does |
 |---|---|
 | **Double Sided** | Disables backface culling. It is also what makes a surface take projector paint from either side - see **[[Projectors]]**. |
-| **Tint by Colors** | Multiplies the surface by the colors in the Material Colors box - diffuse, ambient and emission. With it off, a textured material ignores them and the texture is drawn untinted. Never used by the game. |
+| **Tint by Colors** | Tints the texture by the Diffuse and Ambient colors in the Material Colors box. With it off, a texture is drawn untinted. The game settles it for the whole mesh: one material with this on is enough, and the colors are the first material's. Emission is added either way. Never used by the game. Called *Vertex Colors* up to 1.1.0. |
 | **Disable U Tiling** | Clamps texture addressing horizontally instead of repeating. |
 | **Disable V Tiling** | Clamps texture addressing vertically instead of repeating. |
 
 ## How the texture is loaded
 
-These four change nothing about how the surface is drawn - only how its texture is read
-in.
+These say how the texture is read in. Two of them reach further, as their rows say:
+**Diffuse MipMap** and **Loaded When Seen**.
 
 | Flag | What it does |
 |---|---|
 | **Force Truecolor** | Always load at full color depth, skipping texture compression. |
 | **No Compression** | Keep the texture uncompressed even where compression is switched on. |
 | **Diffuse MipMap** | Build mipmaps for the diffuse texture. On a color-keyed material it also switches the material to alpha blending. |
-| **No Presaved Texture** | Read the original texture file instead of the pre-converted cache. Never used by the game. |
-| **Texture Manager** | Load through the engine's texture manager. Never used by the game. |
+| **Full Size** | Keeps this texture at full size when the game's Low Detail Textures option halves the others. Never used by the game. Called *No Presaved Texture* up to 1.1.0. |
+| **Loaded When Seen** | The texture is loaded in the background when it is first drawn, and let go when the memory is needed. The faces using it then take the first detail level's vertices at every distance, so it suits only a mesh whose other levels share them. Does nothing without a texture. Never used by the game. Called *Texture Manager* up to 1.1.0. |
 
 ## Animation
 
 | Flag | What it does |
 |---|---|
-| **Anim Diffuse** | Step the diffuse texture through numbered frames. |
+| **Anim Diffuse** | Step the diffuse texture through numbered frames. The environment texture's own frames need it as well. |
 | **Anim Alpha** | Step the alpha texture through its own frames. Does nothing without **Anim Diffuse**. |
 
 How the frames are named, and the count and period that go with them, are in

@@ -77,8 +77,8 @@ What reaches the paint:
 
 - the **diffuse texture**;
 - the **transparency the material keeps in a second image**, where it has one — a color
-  key, a truecolor texture carrying its own alpha, or an additive material each settle
-  transparency on their own and the second image is left out;
+  key, a texture carrying its own alpha (**Alpha in Texture**), or an additive material
+  each settle transparency on their own and the second image is left out;
 - the **color key**, which cuts its own color out of the paint;
 - an **animated texture**, which cycles as it does anywhere else.
 
