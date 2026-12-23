@@ -6,7 +6,7 @@ of its own**: the game works out as it draws which surfaces the volume overlaps,
 texture across it and paints them.
 
 **Add ▸ 4DS ▸ Projector** builds one. Set **Frame Type: Visual** and **Visual Type:
-Projector** on an empty to make one by hand.
+Projector** on an empty drawn as **Arrows** to make one by hand.
 
 ## The volume
 
@@ -61,7 +61,7 @@ How the paint is weighted from the near face to the far one.
 | | |
 |---|---|
 | **Additive** | adds to the surface, so it can only brighten and black adds nothing. For light: headlights, lamp pools, glows |
-| **Alpha Blend** | draws over the surface, hiding it where the texture is opaque. For marks: tyre tracks, scratches, decals |
+| **Alpha Blend** | draws over the surface, hiding it where the texture is opaque. For marks: tire tracks, scratches, decals |
 
 The two together make the six mode values a file can carry. Anything else in that byte is
 read as Alpha Blend with no depth term.

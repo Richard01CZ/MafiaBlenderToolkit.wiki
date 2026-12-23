@@ -5,11 +5,19 @@
 A sector is a **room**: a closed mesh with its normals facing **inward**, which the engine
 tests points against to know where you are. **Add ▸ 4DS ▸ Sector** builds one.
 
+Picking **Frame Type: Sector** on a closed, convex mesh turns its faces inward, since
+Blender builds every mesh with them facing out. Pick another frame type in the same
+session and they are turned back outward, and the status bar says so - unless another
+object still uses that mesh as a sector.
+
 The export refuses a sector that:
 
 - does not enclose a volume,
 - is not closed (it names how many open edges there are), or
 - has outward-facing normals.
+
+A sector, like a portal, carries no materials: the export leaves them out and says so,
+and **Clear Material Slots** in **4DS Material Properties** takes them off.
 
 ## Portals
 
@@ -18,7 +26,13 @@ corners**, parented to its sector and named after it with `_portal1`, `_portal2`
 on. **Add ▸ 4DS ▸ Portal** builds one on the selected sector.
 
 The eight-corner limit is real — the outline is stored in a fixed slot of eight, so a
-ninth does not fit.
+ninth does not fit. A sector holds at most 255 portals.
+
+A portal keeps **Frame Type: Sector**: its name and the sector it hangs from are what
+make it a portal. One named as a portal but set to another frame type is written as that
+type, and its sector gets no portal; the export warns about it. A Sector-typed mesh of
+fewer than four faces under a sector without the `_portal` name is refused, and the
+message gives the name it needs.
 
 ## A portal's own settings
 

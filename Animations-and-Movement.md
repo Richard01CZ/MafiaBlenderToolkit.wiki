@@ -12,7 +12,12 @@ that the animation names, it moves. It all lives in the **5DS Animation** sideba
    start and end onto what is actually keyed.
 4. **File ▸ Export ▸ 5DS Mafia Animation** — or tick **Write Its Animation** when
    exporting the model, and it is written beside it under the same name. Leave
-   **Write Its Track** on and the `.tck` holding the travel goes beside it too.
+   **Write Its Track** on and the `.tck` holding the travel goes beside it too. Both are
+   checked in full before the model is written, so a refused animation leaves no model
+   behind it. With **Selected Objects Only** they are built from the selection; with
+   nothing selected animated, the dialog says so and the model goes out alone, unless its
+   **Animated Objects** count is above 0, which makes the game look for the animation,
+   and then it is refused.
 
 > [!IMPORTANT]
 > **Twenty-five frames a second, and nothing else.** An animation numbers its keys in
@@ -29,6 +34,8 @@ that the animation names, it moves. It all lives in the **5DS Animation** sideba
 |---|---|
 | **Eased keys** | The game walks straight from one key to the next and the format keeps no easing, so anything eased plays as a straight line there. The keys are written on the frames you put them on — **nothing is resampled** — and the report says how many are eased. Set them to **Linear** to see in Blender what the game will play. |
 | **Long turns** | A rotation of more than half a circle between two keys plays the short way round in game. **Fix Long Rotation Turns** splits them. |
+| **Two keys on one frame** | The game moves toward the first of them and jumps to the second on that frame. Keep one key there; for a jump, put the key it jumps from on the frame before. A file holding such pairs imports with the later of each kept. |
+| **Keys between frames** | The file keeps keys on whole frames only, so a key at 10.5 goes out on a whole frame with what Blender shows there. In the Graph Editor, **Key ▸ Snap ▸ Selection to Nearest Frame** puts them on whole frames first. |
 | **The animated object count** | A model carries a number saying how many of its frames an animation drives. It follows what the scene has keyed on its own; pin it for a number of your own. |
 
 ## Event cues
@@ -58,7 +65,16 @@ it is an empty marked as the movement track, with the model parented **under** i
 the empty, and the travel is what you keyed.
 
 The tab names which empty is carrying it. The export refuses plainly if the model is not
-under it — the travel would never reach it.
+under it — the travel would never reach it — and **Check 5DS Animation** checks the track
+the same way.
+
+The turn is read in the empty's own rotation mode, so Euler, quaternion and axis-angle
+keys all turn the actor. The empty's scale is not written: a track holds only position and
+facing, so in game the character keeps its own size, and the export warns about a scaled
+track.
+
+Import a `.tck` after the character's `.4ds`, and its `.5ds`: into a scene with nothing for
+it to move, the import refuses.
 
 ## The rest of the 5DS Animation tab
 

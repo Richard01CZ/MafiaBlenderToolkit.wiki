@@ -2,11 +2,13 @@
 
 A morph is a mesh that blends between shapes. Set **Visual Type: Morph**, or **Single
 Morph** for a skinned character that also morphs. Blender's **shape keys** are the
-targets; the **4DS Morph** sidebar tab groups them the way the format does.
+targets; the **4DS Morph** sidebar tab groups them the way the format does. On any other
+visual type the shape keys are not written, and the export says so; a Single Mesh with
+them is refused.
 
 ## Groups and targets
 
-Morph data is organised into **groups**, each holding an ordered list of targets that are
+Morph data is organized into **groups**, each holding an ordered list of targets that are
 shape keys. The **first target in a group is its basis**, and everything in the group is
 written against it.
 
@@ -35,6 +37,17 @@ vertex group, where Blender's own tools reach it.
   applies regions in order and the last write wins, so overlapping regions would
   otherwise let a later basis overwrite an earlier pose.
 - Per-target normals are stored alongside positions and preserved.
+- Shape keys no group holds are left out of the file, and the export names them.
+- A target naming a shape key the mesh does not have is refused: it would never change the
+  shape. A key renamed in the Shape Keys list drops out of its group this way, so point the
+  target at it again.
+- The mesh itself goes out in the shape of its first shape key, whatever the sliders show;
+  a key pinned with **Shape Key Lock** is let go while it is read.
+- A morph holds at most 255 groups, and a group at most 255 targets, its basis included.
+
+On a character's Single Morph called `base`, speech moves the face through three groups,
+each a basis and four targets, as every character the game ships has them. The export warns
+about groups there laid out any other way.
 
 ## The buttons
 
@@ -43,7 +56,7 @@ vertex group, where Blender's own tools reach it.
 | **Add Existing Shape Key**, **Pick Shape Key** | Bring a shape key the mesh already has into the group as a target, rather than making a new one. |
 | **Transfer Morph** | Copy a morph set-up onto another mesh. |
 | **Toggle Morph Selection** | Select the vertices the group's region covers, so it can be seen and edited in Edit Mode. |
-| **Make Basis** | Make the selected target the group's basis - the shape the others are measured from. |
+| **Apply as Basis** | Make the selected target the group's basis - the shape the others are measured from. |
 
 The arrows beside the lists reorder groups and targets. Order is what gets written, so it
 is worth keeping deliberate.

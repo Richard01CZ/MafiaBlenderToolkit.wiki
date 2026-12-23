@@ -2,7 +2,8 @@
 
 A material is **one 32-bit word**, and every bit of it has a job. The panel splits it
 into boxes by subject rather than by bit, so nothing here needs hex - but the
-**Raw Flags** field shows the word if you want to read a file's own value.
+**Raw Value** field under **Global Material Flags** shows the word if you want to read a
+file's own value.
 
 Bits are written back exactly as they came in, so a material round-trips whether or not
 you set every switch yourself.

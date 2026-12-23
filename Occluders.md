@@ -10,7 +10,9 @@ from being drawn.
 ## What it is
 
 A bare hull: **vertices and triangles, nothing else**. An occluder carries no materials
-and no UVs, so material settings on one never reach the file. It is never drawn.
+and no UVs, so material settings on one never reach the file, and the export says so.
+**Clear Material Slots**, in **4DS Material Properties**, takes them off. It is never
+drawn.
 
 The rule is the same as a sector's: it has to be **closed**. The export refuses one that
 is not, and says how many open edges it found.

@@ -30,6 +30,13 @@ looks a frame up by name.
 | Landscape | ✅ | A frame with no payload |
 | Emitor | ✅ | A particle emitter: the mesh is the particle it spawns |
 
+An empty's **Display As** shape says which frame it can be: a **Cube** is always a Dummy, a
+**Sphere** a lens flare, **Arrows** a projector and a **Cone** a light, while **Plain Axes**
+offers Target and the frame types that carry nothing but a transform. An empty of any other
+shape is left out of the model, and the export says so. An empty given one of the Plain
+Axes types other than Target, and drawn as something else since, is refused until its
+frame type is picked again.
+
 ## Visual types
 
 A Visual frame carries one of nine sub-types:
@@ -38,7 +45,7 @@ A Visual frame carries one of nine sub-types:
 |---|---|
 | **Object** | An ordinary mesh |
 | **Lit Object** | A mesh with baked lighting the mission holds |
-| **Single Mesh** | A skinned mesh — one per armature |
+| **Single Mesh** | A skinned mesh — one per model |
 | **Single Morph** | A skinned mesh that also morphs |
 | **Morph** | A mesh that blends between shapes |
 | **Billboard** | A quad that turns to face the camera |

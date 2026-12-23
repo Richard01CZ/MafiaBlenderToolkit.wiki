@@ -2,9 +2,13 @@
 
 The game's own light, not Blender's. It carries a two-value falloff band and a pair of
 cone angles that a Blender light cannot hold, so it is an **empty with a panel of its
-own** — and what Blender's own lights do has no bearing on it.
+own** — and what Blender's own lights do has no bearing on it. A Blender light is left out
+of the model.
 
-**Add ▸ 4DS ▸ Light** builds one. It shines along **local +Y**.
+**Add ▸ 4DS ▸ Light** builds one. It shines along **local +Y**. It is an empty drawn as a
+**Cone**, and that shape is what makes it a light: set **Display As** to anything else and
+it is not one any more. A Sphere makes it a lens flare, which the export refuses with no
+elements.
 
 ## The kinds
 
@@ -56,8 +60,8 @@ The fields themselves, by the names the panel puts on them:
 | | What it is |
 |---|---|
 | **Type** | Which kind of light. **Stored Type** shows the raw number where a file carries one the panel has no name for. |
-| **Color**, **Power** | The light's color, and the multiplier on it. On the fog kinds the color field is labelled **Fog Color**. |
-| **Near Range**, **Far Range** | The falloff band. The panel warns when Far is nearer than Near, which runs the fade backwards. On the fog kinds these are labelled **Start %** and **Thickest %**, or **Density** where only one is read. |
+| **Color**, **Power** | The light's color, and the multiplier on it. On the fog kinds the color field is labeled **Fog Color**. |
+| **Near Range**, **Far Range** | The falloff band. The panel warns when Far is nearer than Near, which runs the fade backwards. On the fog kinds these are labeled **Start %** and **Thickest %**, or **Density** where only one is read. |
 | **Near Distance**, **Far Distance** | The same band in meters, for typing a distance rather than a stored value. |
 | **Inner Cone**, **Outer Cone** | A spot's two angles, as **full angles, not half-angles** - the panel says so, and warns when Inner is wider than Outer, which leaves the beam no soft edge. |
 | **Inner Cone Radius**, **Outer Cone Radius** | The same two as a radius at the light's reach, for setting a beam by how wide it lands. |
@@ -69,6 +73,10 @@ The viewport draws what the file describes and Blender would not: the cone, the 
 band as rings, and an **aim ball** you can drag to point the light. **Aim At Target**
 points it at another object. Which of those is drawn depends on the kind — an atmosphere
 light has no cone or range to show.
+
+A selected Point or Spot light also has handles on its near and far ranges, and a Spot on
+its two cones. **Ctrl** steps a handle by the viewport grid's step, and **Shift** moves it
+a tenth as far.
 
 ## Switching it on in game
 

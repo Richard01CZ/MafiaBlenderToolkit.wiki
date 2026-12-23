@@ -30,7 +30,7 @@ A surface that reflects, carrying:
 - an **authored bound** the game culls it by, which it trusts rather than measuring the
   mesh, and
 - a **view box** saying what the mirror is allowed to reflect — four numbers on the
-  mirror, edited like a dummy's box or sized with **Fit View Box**.
+  mirror, dragged face by face in the viewport or sized with **Fit View Box**.
 
 The panel says which way the surface points: **facing**, **back** or **tilted**. A mirror
 facing the wrong way reflects from behind.
@@ -45,7 +45,7 @@ since there can be a roomful.
 The same box carries **View Box In Front** and **Solid**, which draw the view box over
 the model and fill its faces.
 
-A mesh switched to **Mirror** through the frame type dropdown is now given a view box it
+A mesh switched to **Mirror** through the Visual Type dropdown is now given a view box it
 can use. It used to get the property defaults, which are three axes of no length: not
 drawn at all, all six handles on top of one another at the object's origin, and nothing
 that could be dragged to open it up again.
@@ -56,7 +56,7 @@ The mirror's own numbers sit beside the boxes:
 |---|---|
 | **Color** | The tint the reflection is drawn through. |
 | **Active Range** | How far away the mirror still reflects. |
-| **Center**, **X Axis**, **Z Axis** | The view box, as a middle point and two axes. Editable by hand here, or dragged by the six handles in the viewport, or fitted with **Fit View Box**. |
+| **Center**, **X Axis**, **Y Axis**, **Z Axis** | The view box, as a middle point and three axes, each reaching from the middle to one face. Editable by hand here, or dragged by the six handles in the viewport, or fitted with **Fit View Box**. A handle moves its own face alone; **Ctrl** steps it by the viewport grid's step and **Shift** moves it a tenth as far. |
 
 The panel also says which way the surface points - **facing**, **back** or **tilted** -
 and warns when the view box sits behind the mirror surface, where it would reflect
@@ -64,7 +64,8 @@ nothing.
 
 ## Lens flares
 
-A stack of textured quads drawn along a line from a light.
+A stack of textured quads drawn along a line from a light. In Blender it is an empty drawn
+as a **Sphere**, and that shape is what makes it a flare.
 
 **One element** is a lamp: it is drawn at the object's own position, growing and fading
 with distance. **Two or more** make a directional flare - the object's position is then
@@ -81,8 +82,10 @@ The elements are a list in **Properties ▸ Object ▸ 4DS Object Properties**:
 | **Element Material** | Shows the selected element's material settings inline, so a flare can be built without leaving the panel. |
 
 Each element **needs a material**: the export refuses a flare with an element that has
-none, and one with no elements at all. **New 4DS Material** beside the picker makes one
-set up the way the game reads it.
+none, and one with no elements at all — which is what a light becomes when its
+**Display As** is set to Sphere, and the message says so. A flare holds at most 255
+elements. **New 4DS Material** beside the picker makes one set up the way the game reads
+it.
 
 **Add ▸ 4DS ▸ Sun Flare (preset)** builds the one the game's daytime skies carry,
 materials and all.
@@ -91,7 +94,7 @@ materials and all.
 ## Projectors
 
 A volume that paints a texture onto whatever falls inside it — a headlight, a lamp pool,
-a tyre track. Its own page: **[[Projectors]]**.
+a tire track. Its own page: **[[Projectors]]**.
 
 ## Lights
 
@@ -102,7 +105,8 @@ mission's `scene2.bin` names it. Its own page: **[[Lights]]**.
 ## Cameras
 
 A camera position, and nothing else: a frame the game can put the view at. In Blender it
-is a camera object, and only where it stands is written.
+is a plain-axes empty with **Frame Type: Camera**, and only where it stands is written.
+Blender's own camera objects are left out of the model.
 
 ## Emitors
 

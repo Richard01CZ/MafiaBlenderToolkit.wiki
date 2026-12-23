@@ -10,9 +10,11 @@ joint's own is in the bone panel.
 
 ## How it is written
 
-Up to **255 bytes**. Each text has a form of its own - a plain word, something in square
-brackets, a code between semicolons - and most have to be spelled exactly, upper and lower
-case included, so copy one from a model that works.
+Up to **255 letters**, from the Central European Windows character set: Latin letters,
+digits, common punctuation and Central European letters such as č or ř. Each text has a
+form of its own - a plain word, something in square brackets, a code between semicolons -
+and most have to be spelled exactly, upper and lower case included, so copy one from a
+model that works.
 
 ```
 [DEFORM BODY,I]
@@ -60,8 +62,9 @@ type and visual type in the panel are what counts.
 **Nothing.** The text is read from the file, shown in the panel, and written back exactly
 as it came in. The add-on does not act on it and does not check the spelling - so a
 misspelled word is kept as a misspelled word and the game ignores it, with no warning
-from here. Only the length is checked: the export refuses a text over 255 bytes rather
-than cutting it.
+from here. Only the length and the letters are checked: the export refuses a text over
+255 letters rather than cutting it, and one with letters the file cannot store rather
+than writing them as question marks. The panel shows the count once a text is too long.
 
 ## Which words exist
 

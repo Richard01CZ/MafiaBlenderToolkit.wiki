@@ -27,23 +27,35 @@ prop
  └── prop_lod2
 ```
 
-The suffix is the whole rule — nothing else marks them. Each LOD carries the distance it
-takes over at, in meters, in its own object panel; the first one is the mesh itself, at
-zero.
+The suffix is the whole rule — nothing else marks them — and it is exact: lower case, and
+numbered from `_lod1` without a gap. A mesh named nearly right, `prop_LOD1` or a
+`prop_lod3` with no `prop_lod2`, is written as a mesh of its own on top of its base, and
+the export says what to rename it to. A mesh holds at most ten levels: itself and `_lod1`
+to `_lod9`.
 
 > [!NOTE]
 > A LOD chain is **one frame** in the file carrying several meshes. Blender shows them as
 > parent and children because that is the only way to hold several meshes in one place.
 
+The game draws every level where its base is, so a level standing anywhere else is
+brought over onto the base as it is written, so the game shows it where the viewport
+does. Whatever hangs from a level hangs from its base. With **Selected Objects Only**,
+select the base along with its levels: a level whose base is left out would go out as an
+object of its own, and is refused.
+
 ## Switch distance
 
-Each LOD carries the distance at which the game swaps to it, in
-**Properties ▸ Object ▸ 4DS Object Properties**:
+Each level, the mesh itself included, carries the distance it is **drawn up to**, in
+**Properties ▸ Object ▸ 4DS Object Properties**. The game draws the first level whose
+distance reaches as far as the camera is, so the mesh comes first with the shortest
+distance — 10 m, say — each coarser LOD a larger one, and the last LOD 0, which means it is
+drawn at any distance. A last level above 0 makes the model disappear beyond it. The export
+warns about a level the game would never show.
 
 | | What it is |
 |---|---|
 | **Switch Distance** | The distance in meters. This is the one to set. |
-| **LOD Distance (squared)** | The raw stored value, which is that distance *squared* - the game compares it against a squared camera distance and never takes a square root. Shown so a file's own number can be read; the meters field is the one to edit. |
+| **Raw Value (squared)** | The stored value, which is that distance *squared* - the game compares it against a squared camera distance and never takes a square root. Shown when **Show Raw Flag Values** is on in the add-on's preferences, so a file's own number can be read; the meters field is the one to edit. |
 
 
 ## Instances
@@ -53,7 +65,11 @@ the geometry, the second names it and carries nothing but its own transform. The
 panel says which it is, and which object it is an instance of.
 
 Some frames cannot be instanced, and a mesh with LOD levels of its own is written in full
-instead. The panel says so when that happens, rather than doing it silently.
+instead. So is an object whose modifiers, or materials linked to the object rather than to
+the mesh, make it look unlike the others sharing its mesh: an instance repeats its source
+exactly. A shared mesh that is empty is never an instance; each object using it is written
+as a frame with no mesh. The panel says so when any of this happens, rather than doing it
+silently.
 
 ## Faces whose corners meet
 

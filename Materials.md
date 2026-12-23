@@ -49,7 +49,10 @@ diffuse one; see **[[Material Flags]]**.
 
 > [!NOTE]
 > A model holds **file names**, not textures. Anything you use has to exist in the game's
-> `maps` folder under that name, and the export warns about any that do not.
+> `maps` folder under that name, and the export warns about any that do not - and about an
+> image packed into the `.blend` or never saved, two different images of one name, and one
+> changed since the game saved a converted copy of it in the `maps` folder. The game loads
+> that copy as long as the size is the same, so delete it and the game makes a new one.
 
 ## Environment mapping
 
@@ -152,6 +155,18 @@ square.
 
 Every bit of the material word is listed in **[[Material Flags]]**, grouped by subject.
 Bits the engine keeps to itself are written back exactly as they came in.
+
+## The preview and your own nodes
+
+The preview in Blender is a node setup the add-on builds for the material. A material
+that had nodes of its own keeps them: they are set aside in a frame labeled *Set aside:
+this material's own nodes*, below the preview, and the preview's output is the one drawn.
+Only Blender's starting pair, a Principled BSDF and a Material Output, is thrown away.
+
+The export reads the 4DS boxes alone. A material that shows an image only through
+Blender's own nodes, with its 4DS Diffuse Texture empty, is drawn untextured in game, and
+the export says so: pick the image as **Diffuse Texture** in the 4DS Material Properties
+panel, saved as a BMP or TGA first if it is another kind.
 
 ## Making and clearing materials
 

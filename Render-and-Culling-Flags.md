@@ -39,7 +39,7 @@ field showing the byte as hex, for reading a file's own value.
 
 | Flag | What it does |
 |---|---|
-| **Enable** | The object is drawn. Off also removes it from collision, lighting and sound, and hides its children. |
+| **Enable** | The object is drawn. Off also removes it from collision, lighting and sound, and hides its children. Hiding an object in Blender does not do this: the export writes a hidden object all the same, and warns. |
 | **Position Locked** | The engine refuses to move the object at runtime. Never used by the game. |
 
 The rest of the byte is the engine's own bookkeeping and is cleared or rebuilt on load -

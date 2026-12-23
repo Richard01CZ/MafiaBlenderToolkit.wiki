@@ -35,11 +35,32 @@ wireframe joint boxes.
 > The handles on a selected joint belong to its **influence box**, not to the joint. Move
 > the joint itself with Blender's own **G**, **R** and **S**.
 
+While dragging an influence box's faces or arrows, a mirror's view box or a light's
+ranges, **Shift** moves it a tenth as far and **Ctrl** steps it by the viewport grid, as
+Blender's own Move does - a tenth of a step with Shift as well. The influence box's rings
+step 5 degrees with Ctrl. Both keys count when held down before grabbing the handle.
+
 ## Dummy Boxes
 
-**In Front** and **Solid**. Every dummy's box is outlined from the moment the dummy is
-made, including the ones whose box happens to match the cube Blender already draws - so
-there is always something to take hold of and drag.
+**Handles**, **In Front** and **Solid**. Every dummy's box is outlined from the moment the
+dummy is made, including the ones whose box happens to match the cube Blender already
+draws - so there is always something to take hold of and drag.
+
+A selected dummy's box has a handle on each face and a bar on each edge; a bar is left
+out where the box is too small on screen to tell it from a handle. **Handles** says what
+dragging one changes, and the dummy's own panel has the same choice:
+
+| | What it does |
+|---|---|
+| **Scale** | Scales the dummy. The opposite side stays where it is and the dummy stays in the middle of its box, which is how the game's own dummies are shaped. |
+| **Box Only** | Changes the box alone. The dummy stays where it is, so its box can stand off to one side of it. |
+| **Move** | Moves the whole dummy, its size unchanged. With snapping, it moves until the side you dragged meets what you point at. |
+
+The handles snap the way the header's snap menu is set - onto corners, edges and faces of
+meshes and of other dummies' boxes, or in steps of the viewport grid - and **Ctrl** turns
+snapping on or off while dragging. **Shift** is finer, and **Esc** puts the dummy back.
+A dummy whose box stands off to one side of it is pointed out in its panel, with
+**Center on Box** to put the dummy back in the middle of its box.
 
 ## Sectors
 
@@ -95,3 +116,5 @@ overlay.
 - A filled shape's color only shows while the viewport colors objects **by object**;
   filling a sector or a portal asks the viewport for that once.
 - Nothing is drawn for an object that is hidden, or in a collection that is excluded.
+  A hidden object is still exported, and one the game shows is warned about; one in an
+  excluded collection is refused until the collection is included again.
